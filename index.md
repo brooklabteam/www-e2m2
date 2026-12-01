@@ -10,8 +10,7 @@ title: "E2M2: Ecological & Epidemiological Modeling in Madagascar"
 <!--🛑 
 -->
 
-<strong> Applications open now for E<sup>2</sup>M<sup>2</sup> 2027! 
-Applications are now closed for E2M2 2027. We are reviewing application materials; participants will be invited by mid-December 2026. Stay tuned for more information!
+<strong>  Applications are now closed for E2M2 2027. Prospective participants will be invited by mid-December 2026. Stay tuned for more information!
 </strong> 
 
 </div>
