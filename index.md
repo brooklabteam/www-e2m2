@@ -11,7 +11,7 @@ title: "E2M2: Ecological & Epidemiological Modeling in Madagascar"
 -->
 
 <strong> Applications open now for E<sup>2</sup>M<sup>2</sup> 2027! 
-Applications due <a href="https://airtable.com/app3UDdSfVnsfIXt0/shr4Rf0uOBTfnZiFx">here</a> by midnight November 30th, 2026.
+Applications are now closed for E2M2 2027. We are reviewing application materials; participants will be invited by mid-December 2026. Stay tuned for more information!
 </strong> 
 
 </div>
@@ -31,8 +31,10 @@ The course will be targeted towards students in their third cycle or higher in b
 
 ---
 
+<!--
 <a href="https://airtable.com/app3UDdSfVnsfIXt0/shr4Rf0uOBTfnZiFx">Apply here.</a>
-Applications due by midnight November 30th, 2026.
+-->
+Applications are now closed for E2M2 2027. Participants will be invited by mid-December 2026.
 
 
 <div class="bs-callout bs-callout-info">
