@@ -12,6 +12,15 @@ Refer to the [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/bl
 - Site configuration
 - Deployment via Netlify and GitHub Actions CI
 
+## Cloudflare Worker (prepared; Netlify still serves production)
+
+The repo is ready to run as the Cloudflare Worker `www-e2m2`, but **Netlify still serves e2m2.org until the cutover** (see `brooklabteam/www-infra` `TODO.md`, "Next big project", phase 2). Nothing here changes Netlify's behaviour.
+
+- `wrangler.jsonc`: Worker `www-e2m2`, serves `_site`, runs `src/worker.js` first only for `/pio/*`, enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard on cutover day.
+- `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `e2m2.org` forwards to Plausible; previews and `workers.dev` get an inert response. On Netlify the proxy is still the two `200` rewrites at the top of `_redirects`. Wrangler warns that those two are invalid on Workers and ignores them (`Found 2 invalid redirect rules`), so they are harmless there; delete them after the cutover.
+- `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
+- `_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302, Netlify to 301. Netlify-only syntax (`301!`, an inline `# comment`) is not used; the only external `200` rewrites are the two Plausible ones above. CI enforces the status code.
+
 ## E2M2-Specific Differences
 
 **Site config:** `_config.yml` sets `title: E2M2`, `url: https://e2m2.org`. The `_redirects` file (Netlify redirects) is included via `include:` in `_config.yml`.

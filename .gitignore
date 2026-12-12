@@ -10,3 +10,8 @@ IntroPhylo.pptx
 # Jekyll build output
 _site/
 .jekyll-cache/
+
+# Cloudflare Worker tooling
+node_modules/
+.wrangler/
+.dev.vars*
