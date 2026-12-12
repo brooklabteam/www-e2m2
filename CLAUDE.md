@@ -30,3 +30,13 @@ Refer to the [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/bl
 | `acknowledgements.md` | `/acknowledgements` | |
 | `archives/` | `/archives` | Past year content |
 | `planning_e2m2/` | — | Internal planning docs (not served as pages) |
+
+## Files over 25 MiB
+
+Cloudflare Workers static assets reject any file over 25 MiB, and one oversized file fails the whole deploy ("Asset too large"). The site is on Netlify today, which has no such limit, but it is being prepared for a move to Workers, so big files are handled like this:
+
+- The file stays in the repo, at its current path, so the existing links keep working.
+- It is listed in `.assetsignore` (published into `_site` via `include:` in `_config.yml`). Wrangler skips listed files when it uploads `_site`. Netlify ignores this file.
+- `_redirects` has a `302` from the old path to the file on GitHub (`https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/<path>`). On a Worker, that is what serves the URL. On Netlify the real file still exists and wins over the redirect, so nothing changes there.
+
+**When adding a file over 25 MiB** (check with `find assets -size +25M`), add its path to `.assetsignore` and a matching redirect line to `_redirects`. GitHub rejects pushes of files over 100 MB, so anything bigger needs a different home. The repo must stay public for the GitHub links to work. GitHub's raw URLs are fine for a class, but they aren't a CDN.
