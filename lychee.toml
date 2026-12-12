@@ -1,7 +1,7 @@
 # lychee settings for the weekly external link check (.github/workflows/links.yml).
-# Baseline: www-infra/shared/lychee.toml. Everything above "Per-site" is the same on every
-# site; the exclude lists below it are per site (this site's own host, bot-blocking sites,
-# pages whose links aren't ours to fix). See www-infra topics/link-checking.md.
+# Baseline: www-infra/shared/lychee.toml (see www-infra topics/link-checking.md). Everything is
+# the same on every site except the parts marked per-site: this site's own host, and the
+# per-site ends of the two exclude lists.
 
 no_progress = true
 
@@ -24,15 +24,36 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
 cache = true
 max_cache_age = "1d"
 
-# ---- Per-site ----------------------------------------------------------------------------
+# DOI links: ask the DOI resolver whether the DOI exists, instead of following it to the
+# publisher (most publishers answer bots with 403). A typo'd DOI still shows up as a 404.
+remap = [
+  '^https?://(dx\.)?doi\.org/([^?#]+).* https://doi.org/api/handles/$2',
+]
 
 # URL regexes to skip.
 exclude = [
-  # This site itself (canonical and og: tags): internal, already checked on every push.
+  # This site itself (canonical and og: tags): internal, already checked on every push. Per-site.
   '^https?://(www\.)?e2m2\.org(/|$)',
+
+  # Shared: sites that answer automated requests with 403 (seen on the first runs, 2026-12-12).
+  # Publishers (their DOIs are checked instead, see remap above):
+  '^https?://(www\.)?science\.org/',
+  '^https?://(www\.)?pnas\.org/',
+  '^https?://(www\.)?cell\.com/',
+  '^https?://onlinelibrary\.wiley\.com/',
+  '^https?://(www\.)?tandfonline\.com/',
+  '^https?://journals\.asm\.org/',
+  '^https?://academic\.oup\.com/',
+  '^https?://(www\.)?biorxiv\.org/',
+  # Google Maps and Scholar:
+  '^https?://(www\.)?google\.com/maps',
+  '^https?://maps\.app\.goo\.gl/',
+  '^https?://scholar\.google\.com/',
+
+  # Per-site:
 ]
 
-# Built pages to skip (regexes on the file path).
+# Built pages to skip (regexes on the file path). Per-site.
 exclude_path = [
   # Rendered R Markdown and course material: the links are the authors', not ours to fix.
   '_site/assets/',
