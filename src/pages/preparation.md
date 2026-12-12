@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: "Preparation"
-permalink: /preparation
 ---
 
 Congratulations on your selection for E<sup>2</sup>M<sup>2</sup>!

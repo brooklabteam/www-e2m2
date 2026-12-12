@@ -1,5 +1,5 @@
 ---
-layout: home
+layout: ../layouts/Home.astro
 title: "E2M2: Ecological & Epidemiological Modeling in Madagascar"
 ---
 

@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="404">
+  <script is:inline>plausible("404",{ props: { path: document.location.pathname } });</script>
+
+  <h1>404</h1>
+
+  <p><strong>No page was found at that address 🙁</strong></p>
+
+  <p><a href="/">Return home</a></p>
+</Base>

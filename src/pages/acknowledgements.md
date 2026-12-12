@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: Acknowledgements
-permalink: /acknowledgements
 ---
 Many of the materials and methods used in E<sup>2</sup>M<sup>2</sup> were adapted from those previously developed by faculty at [ICI3D](http://www.ici3d.org/):
 

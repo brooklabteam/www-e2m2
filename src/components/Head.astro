@@ -1,0 +1,52 @@
+---
+import { site } from "../site.mjs";
+// Jekyll's _includes/head.html.
+const { title, url, description, ogimage } = Astro.props;
+const fullTitle = title === "E2M2: Ecological & Epidemiological Modeling in Madagascar" ? "E2M2" : `${title} - E2M2`;
+const canonical = `${site.url}${url}`;
+const desc = description || site.description;
+const image = ogimage || "/assets/E2M2-2022.jpg";
+---
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <title>{fullTitle}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <link rel="canonical" href={canonical} />
+
+  <meta property="og:site_name" content={site.title} />
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="article" />
+
+  <meta property="og:url" content={canonical} />
+  <link rel="canonical" href={canonical} />
+
+  <meta name="description" content={desc} />
+  <meta property="og:description" content={desc} />
+
+  <meta property="og:image" name="twitter:image" content={image} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@" />
+  <meta name="twitter:creator" content="@" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon_io/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon_io/favicon-16x16.png" />
+
+  <link rel="manifest" href="/assets/img/favicon_io/site.webmanifest" />
+
+  <script is:inline async src="/pio/js/pa-rTzaw5wJN_ifMPAUO8-Le.js"></script>
+  <script is:inline>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      endpoint: "/pio/api/event"
+    })
+  </script>
+</head>

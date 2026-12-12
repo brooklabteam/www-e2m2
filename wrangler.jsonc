@@ -1,7 +1,9 @@
 {
   // Cloudflare Worker (static assets) for e2m2.org. Config: www-infra topics/build-and-deploy.md.
   // The Workers Builds build command is set in the dashboard (Workers Builds ignores [build] here):
-  //   bundle install && bundle exec jekyll build
+  //   npm run build   (Astro; output goes to _site)
+  // Preview (non-production branch) builds have their own build command in the same Builds settings,
+  // and each branch Preview copies it when the Preview is first created.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "www-e2m2",
   "main": "src/worker.js",
@@ -21,5 +23,5 @@
     // The Worker only runs for the Plausible proxy; everything else is served as static assets.
     "run_worker_first": ["/pio/*"]
   }
-  // The production domain is deliberately NOT declared here yet. Add it (as a custom domain) on cutover day.
+  // The production domain is a Worker Custom Domain set in the dashboard, not here.
 }

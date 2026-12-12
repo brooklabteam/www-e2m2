@@ -17,3 +17,8 @@
 /assets/2020/Lectures/E2M2_Study_Design.pdf
 /assets/2024/Lectures/wrap_up_small.pdf.zip
 /assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf
+
+# Files Jekyll never published (dot-files, and Office lock files whose names start with "~$").
+# Astro copies all of public/, so they are listed here to keep them out of the deploy.
+.Rapp.history
+~$*

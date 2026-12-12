@@ -13,30 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v7
         with:
-          ruby-version: .ruby-version
+          node-version-file: .node-version
+          cache: npm
       - name: Install dependencies
-        # .bundle/config skips the development/test groups for Cloudflare;
-        # CI needs html-proofer, so clear that (CI-only; not committed).
-        run: |
-          bundle config set --local without ''
-          bundle install
-      - name: Check file names are plain ASCII
-        # Jekyll fails with Encoding::UndefinedConversionError on an accented file name when the build has
-        # no UTF-8 locale, as on Workers Builds. Rename the file and add a redirect from the old path.
-        run: |
-          bad=$(git ls-files -z | tr '\0' '\n' | LC_ALL=C grep -P '[^\x00-\x7F]' || true)
-          if [ -n "$bad" ]; then
-            echo "ERROR: non-ASCII file names (rename them and redirect the old path):"
-            echo "$bad"
-            exit 1
-          fi
-          echo "OK: all tracked file names are ASCII"
+        run: npm ci
       - name: Check every _redirects rule has a status code
-        # Cloudflare defaults to 302 (temporary) when none is written; Netlify defaulted to 301.
+        # Cloudflare (Pages and Workers) defaults to 302 (temporary) when none is written; Netlify defaulted to 301.
         run: |
-          bad=$(tr -d '\r' < _redirects | awk 'NF>0 && $1 !~ /^#/ && NF==2 {print "  line " NR ": " $0}')
+          bad=$(tr -d '\r' < public/_redirects | awk 'NF>0 && $1 !~ /^#/ && NF==2 {print "  line " NR ": " $0}')
           if [ -n "$bad" ]; then
             echo "ERROR: every _redirects rule needs a status code (e.g. 301). Cloudflare defaults to 302, not Netlify's 301:"
             echo "$bad"
@@ -44,35 +30,18 @@ jobs:
           fi
           echo "OK: every _redirects rule has a status code"
       - name: Build site
-        run: bundle exec jekyll build
-      - name: HTMLProofer
-        # Skips archived course materials under assets/<year>/ (rendered R Markdown): generated
-        # files with inline data: URI scripts and images without alt text.
-        env:
-          LANG: C.utf8
-          LC_ALL: C.utf8
-        run: |
-          bundle exec htmlproofer ./_site \
-            --disable-external \
-            --no-enforce-https \
-            --ignore-urls "/^\/pio\//" \
-            --ignore-files "/assets\/20[0-9][0-9]\//"
-      - name: Audit gems for known vulnerabilities
-        run: |
-          gem install bundler-audit
-          bundle-audit check --update
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: npm
+        run: npm run build
+      - name: Check internal links
+        # Replaces HTMLProofer: internal links, anchors, images (with alt) and scripts in _site.
+        run: node scripts/check-links.mjs
+      - name: Audit npm dependencies for known vulnerabilities
+        run: npm audit --audit-level=high
       - name: Validate the Cloudflare Worker config
         # Dry run only: bundles src/worker.js and reads _site; deploys nothing.
-        # .assetsignore keeps the files over 25 MiB out of the upload.
+        # public/.assetsignore keeps the files over 25 MiB out of the upload.
         env:
           WRANGLER_SEND_METRICS: "false"
-        run: |
-          npm ci
-          npx wrangler deploy --dry-run
+        run: npx wrangler deploy --dry-run
 
   # Merge Dependabot's minor/patch PRs once `build` has passed. Majors stay
   # manual. This job runs only after `build` succeeds, so nothing merges
