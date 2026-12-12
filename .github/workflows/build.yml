@@ -10,9 +10,7 @@ permissions:
 
 jobs:
   build:
-    # Pinned: ubuntu-latest (26.04) has no Ruby 3.3.8 build. Unpin when
-    # .ruby-version moves to the latest 3.3.x (see www-infra TODO).
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
