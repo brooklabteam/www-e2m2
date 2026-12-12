@@ -22,6 +22,16 @@ jobs:
         run: |
           bundle config set --local without ''
           bundle install
+      - name: Check every _redirects rule has a status code
+        # Cloudflare defaults to 302 (temporary) when none is written; Netlify defaulted to 301.
+        run: |
+          bad=$(tr -d '\r' < _redirects | awk 'NF>0 && $1 !~ /^#/ && NF==2 {print "  line " NR ": " $0}')
+          if [ -n "$bad" ]; then
+            echo "ERROR: every _redirects rule needs a status code (e.g. 301). Cloudflare defaults to 302, not Netlify's 301:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: every _redirects rule has a status code"
       - name: Build site
         run: bundle exec jekyll build
       - name: HTMLProofer
@@ -40,6 +50,18 @@ jobs:
         run: |
           gem install bundler-audit
           bundle-audit check --update
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Validate the Cloudflare Worker config
+        # Dry run only: bundles src/worker.js and reads _site; deploys nothing.
+        # .assetsignore keeps the files over 25 MiB out of the upload.
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npm ci
+          npx wrangler deploy --dry-run
 
   # Merge Dependabot's minor/patch PRs once `build` has passed. Majors stay
   # manual. This job runs only after `build` succeeds, so nothing merges

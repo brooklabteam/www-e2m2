@@ -1,31 +1,32 @@
-# netlify redirects https://docs.netlify com/routing/redirects/#syntax-for-the-redirects-file
+# Redirects for Cloudflare Workers static assets (and Netlify, until e2m2 moves).
+# Every rule needs an explicit status code: Cloudflare defaults to 302 when none is written, Netlify to 301.
+# Use plain codes (301, not 301!): Cloudflare ignores Netlify's force suffix and an inline # comment
+# after a rule; it also applies redirects before static files, so no force is needed.
+# The Plausible proxy is src/worker.js (run_worker_first: /pio/*), not a rule here.
 
-# Plausible Analytics based on https://plausible.io/docs/proxy/guides/vercel
-/pio/js/pa-rTzaw5wJN_ifMPAUO8-Le.js https://plausible.io/js/pa-rTzaw5wJN_ifMPAUO8-Le.js 200
-/pio/api/event https://plausible.io/api/event 200
-
-/archives / # no actual `/archives` path just send people to home page for now
-/2022 /archives/2022
+# no actual `/archives` path: send people to the home page for now
+/archives / 301
+/2022 /archives/2022 301
 
 # 404 errors
-/index.html / 301!
-/about.html /about 301!
-/acknowledgements.html /acknowledgements 301!
-/archives/assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip /assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip
-/archives/assets/2022/Activities/E2M2-Final-Research-Plan.pdf /assets/2022/Activities/E2M2-Final-Research-Plan.pdf
-/archives/assets/2022/Activities/Epidemic_Cards_Activity.zip /assets/2022/Activities/Epidemic_Cards_Activity.zip
-/archives/assets/2022/Activities/Model_Framework_HW.pdf /assets/2022/Activities/Model_Framework_HW.pdf
-/archives/assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf /assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf
-/archives/assets/2022/Activities/Research-Snapshots.pdf /assets/2022/Activities/Research-Snapshots.pdf
-/archives/assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf /assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf
-/archives/assets/2022/Tutorials/CompartmentalModels.zip /assets/2022/Tutorials/CompartmentalModels.zip
-/archives/assets/2022/Tutorials/Epidemic_Cards_Activity.zip /assets/2022/Tutorials/Epidemic_Cards_Activity.zip
-/assets/2019/4_Occupancy.zip /assets/2019/4_Occupancy_2019.zip
-/assets/img/IMG_1317.JPG /assets/img/E2M2-2022.jpg
-/assets/E2M2-2022.jpg /assets/img/E2M2-2022.jpg
-/E2M2_2018 /archives/2018
-/E2M2-2019/4_FanazavaniWomensMarch.pdf /assets/2019/4_FanazavaniWomensMarch.pdf
-/e2m2_2020 /archives/2020 301!
+/index.html / 301
+/about.html /about 301
+/acknowledgements.html /acknowledgements 301
+/archives/assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip /assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip 301
+/archives/assets/2022/Activities/E2M2-Final-Research-Plan.pdf /assets/2022/Activities/E2M2-Final-Research-Plan.pdf 301
+/archives/assets/2022/Activities/Epidemic_Cards_Activity.zip /assets/2022/Activities/Epidemic_Cards_Activity.zip 301
+/archives/assets/2022/Activities/Model_Framework_HW.pdf /assets/2022/Activities/Model_Framework_HW.pdf 301
+/archives/assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf /assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf 301
+/archives/assets/2022/Activities/Research-Snapshots.pdf /assets/2022/Activities/Research-Snapshots.pdf 301
+/archives/assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf /assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf 301
+/archives/assets/2022/Tutorials/CompartmentalModels.zip /assets/2022/Tutorials/CompartmentalModels.zip 301
+/archives/assets/2022/Tutorials/Epidemic_Cards_Activity.zip /assets/2022/Tutorials/Epidemic_Cards_Activity.zip 301
+/assets/2019/4_Occupancy.zip /assets/2019/4_Occupancy_2019.zip 301
+/assets/img/IMG_1317.JPG /assets/img/E2M2-2022.jpg 301
+/assets/E2M2-2022.jpg /assets/img/E2M2-2022.jpg 301
+/E2M2_2018 /archives/2018 301
+/E2M2-2019/4_FanazavaniWomensMarch.pdf /assets/2019/4_FanazavaniWomensMarch.pdf 301
+/e2m2_2020 /archives/2020 301
 
 # Files over 25 MiB (Workers' per-asset limit) are listed in .assetsignore, so a Worker
 # doesn't serve them; these rules send the old URLs to GitHub instead. On Netlify the

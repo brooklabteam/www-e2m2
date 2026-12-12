@@ -1,0 +1,8 @@
+{
+  "name": "www-e2m2",
+  "private": true,
+  "description": "Wrangler tooling for the Cloudflare Worker that serves the Jekyll build (_site). The site itself is built with Jekyll/Bundler.",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
