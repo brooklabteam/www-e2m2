@@ -21,6 +21,8 @@ The repo is ready to run as the Cloudflare Worker `www-e2m2`, but **Netlify stil
 - `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
 - `_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302, Netlify to 301. Netlify-only syntax (`301!`, an inline `# comment`) is not used; there are no external `200` rewrites. CI enforces the status code.
 
+**File names must be plain ASCII.** An accented name makes Jekyll fail (`Encoding::UndefinedConversionError`) on Workers Builds, which has no UTF-8 locale. CI checks this. If you must rename a published file, add a `301` from the old (percent-encoded) path to `_redirects`.
+
 ## E2M2-Specific Differences
 
 **Site config:** `_config.yml` sets `title: E2M2`, `url: https://e2m2.org`. The `_redirects` file (Netlify redirects) is included via `include:` in `_config.yml`.
