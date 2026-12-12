@@ -1,0 +1,19 @@
+# Files over Workers' 25 MiB per-asset limit. Wrangler skips these when it uploads
+# _site, so the deploy doesn't fail with "Asset too large". Each one has a redirect
+# to GitHub in _redirects. Paths are relative to _site, in .gitignore format.
+# Netlify ignores this file. See CLAUDE.md ("Files over 25 MiB").
+/assets/2018/E2M2_Introduction_to_Spatial_Modeling.zip
+/assets/2018/E2M2_Network.zip
+/assets/2018/E2M2_What_are_we_doing_here.pdf
+/assets/2018/E2M2_tar_gz.zip
+/assets/2018/E2M2_win_zip.zip
+/assets/2019/3_EpiStudyDesign.zip
+/assets/2019/5_Introduction_to_Spatial_Modeling.zip
+/assets/2019/5_Wed_Response_to_Feedback.pdf
+/assets/2019/E2M2_Introduction_to_Spatial_Modeling.zip
+/assets/2020/Lectures/DataVisualization.pdf
+/assets/2020/Lectures/Data_Cleaning.pdf
+/assets/2020/Lectures/E2M2_2020_Ecology_Meets_Epidemiology.pdf
+/assets/2020/Lectures/E2M2_Study_Design.pdf
+/assets/2024/Lectures/wrap_up_small.pdf.zip
+/assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf

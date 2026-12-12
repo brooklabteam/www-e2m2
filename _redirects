@@ -26,3 +26,23 @@
 /E2M2_2018 /archives/2018
 /E2M2-2019/4_FanazavaniWomensMarch.pdf /assets/2019/4_FanazavaniWomensMarch.pdf
 /e2m2_2020 /archives/2020 301!
+
+# Files over 25 MiB (Workers' per-asset limit) are listed in .assetsignore, so a Worker
+# doesn't serve them; these rules send the old URLs to GitHub instead. On Netlify the
+# file still exists and Netlify serves it directly (a redirect doesn't override a real
+# file without `!`), so these rules do nothing there. See CLAUDE.md.
+/assets/2018/E2M2_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2018/E2M2_Introduction_to_Spatial_Modeling.zip 302
+/assets/2018/E2M2_Network.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2018/E2M2_Network.zip 302
+/assets/2018/E2M2_What_are_we_doing_here.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2018/E2M2_What_are_we_doing_here.pdf 302
+/assets/2018/E2M2_tar_gz.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2018/E2M2_tar_gz.zip 302
+/assets/2018/E2M2_win_zip.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2018/E2M2_win_zip.zip 302
+/assets/2019/3_EpiStudyDesign.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2019/3_EpiStudyDesign.zip 302
+/assets/2019/5_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2019/5_Introduction_to_Spatial_Modeling.zip 302
+/assets/2019/5_Wed_Response_to_Feedback.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2019/5_Wed_Response_to_Feedback.pdf 302
+/assets/2019/E2M2_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2019/E2M2_Introduction_to_Spatial_Modeling.zip 302
+/assets/2020/Lectures/DataVisualization.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2020/Lectures/DataVisualization.pdf 302
+/assets/2020/Lectures/Data_Cleaning.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2020/Lectures/Data_Cleaning.pdf 302
+/assets/2020/Lectures/E2M2_2020_Ecology_Meets_Epidemiology.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2020/Lectures/E2M2_2020_Ecology_Meets_Epidemiology.pdf 302
+/assets/2020/Lectures/E2M2_Study_Design.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2020/Lectures/E2M2_Study_Design.pdf 302
+/assets/2024/Lectures/wrap_up_small.pdf.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2024/Lectures/wrap_up_small.pdf.zip 302
+/assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf 302
