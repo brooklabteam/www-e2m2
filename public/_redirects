@@ -1,0 +1,55 @@
+# Redirects for Cloudflare Workers static assets.
+# Every rule needs an explicit status code: Cloudflare defaults to 302 when none is written.
+# Use plain codes (301, not 301!): Cloudflare ignores a force suffix and an inline # comment
+# after a rule; it also applies redirects before static files, so no force is needed.
+# The Plausible proxy is src/worker.js (run_worker_first: /pio/*), not a rule here.
+
+# no actual `/archives` path: send people to the home page for now
+/archives / 301
+/2022 /archives/2022 301
+
+# 404 errors
+/index.html / 301
+/about.html /about 301
+/acknowledgements.html /acknowledgements 301
+/archives/assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip /assets/2022/Activities/Dynamical_Fever/Dynamical_Fever_Download.zip 301
+/archives/assets/2022/Activities/E2M2-Final-Research-Plan.pdf /assets/2022/Activities/E2M2-Final-Research-Plan.pdf 301
+/archives/assets/2022/Activities/Epidemic_Cards_Activity.zip /assets/2022/Activities/Epidemic_Cards_Activity.zip 301
+/archives/assets/2022/Activities/Model_Framework_HW.pdf /assets/2022/Activities/Model_Framework_HW.pdf 301
+/archives/assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf /assets/2022/Activities/Model_Telephone_Example_Model_Description.pdf 301
+/archives/assets/2022/Activities/Research-Snapshots.pdf /assets/2022/Activities/Research-Snapshots.pdf 301
+/archives/assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf /assets/2022/Lectures/Intro_CompartmentalModels_2022.pdf 301
+/archives/assets/2022/Tutorials/CompartmentalModels.zip /assets/2022/Tutorials/CompartmentalModels.zip 301
+/archives/assets/2022/Tutorials/Epidemic_Cards_Activity.zip /assets/2022/Tutorials/Epidemic_Cards_Activity.zip 301
+/assets/2019/4_Occupancy.zip /assets/2019/4_Occupancy_2019.zip 301
+/assets/img/IMG_1317.JPG /assets/img/E2M2-2022.jpg 301
+/assets/E2M2-2022.jpg /assets/img/E2M2-2022.jpg 301
+/E2M2_2018 /archives/2018 301
+/E2M2-2019/4_FanazavaniWomensMarch.pdf /assets/2019/4_FanazavaniWomensMarch.pdf 301
+/e2m2_2020 /archives/2020 301
+
+# Files over 25 MiB (Workers' per-asset limit) are listed in .assetsignore, so the Worker
+# doesn't serve them; these rules send the old URLs to the file on GitHub instead (the path
+# under public/). See CLAUDE.md.
+/assets/2018/E2M2_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2018/E2M2_Introduction_to_Spatial_Modeling.zip 302
+/assets/2018/E2M2_Network.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2018/E2M2_Network.zip 302
+/assets/2018/E2M2_What_are_we_doing_here.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2018/E2M2_What_are_we_doing_here.pdf 302
+/assets/2018/E2M2_tar_gz.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2018/E2M2_tar_gz.zip 302
+/assets/2018/E2M2_win_zip.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2018/E2M2_win_zip.zip 302
+/assets/2019/3_EpiStudyDesign.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2019/3_EpiStudyDesign.zip 302
+/assets/2019/5_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2019/5_Introduction_to_Spatial_Modeling.zip 302
+/assets/2019/5_Wed_Response_to_Feedback.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2019/5_Wed_Response_to_Feedback.pdf 302
+/assets/2019/E2M2_Introduction_to_Spatial_Modeling.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2019/E2M2_Introduction_to_Spatial_Modeling.zip 302
+/assets/2020/Lectures/DataVisualization.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2020/Lectures/DataVisualization.pdf 302
+/assets/2020/Lectures/Data_Cleaning.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2020/Lectures/Data_Cleaning.pdf 302
+/assets/2020/Lectures/E2M2_2020_Ecology_Meets_Epidemiology.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2020/Lectures/E2M2_2020_Ecology_Meets_Epidemiology.pdf 302
+/assets/2020/Lectures/E2M2_Study_Design.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2020/Lectures/E2M2_Study_Design.pdf 302
+/assets/2024/Lectures/wrap_up_small.pdf.zip https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2024/Lectures/wrap_up_small.pdf.zip 302
+/assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/assets/2025/Lectures/Life-Cycle-Modeling-Cara.pdf 302
+
+# Files renamed to plain ASCII names (an accented filename breaks Jekyll when the build has no UTF-8
+# locale, as on Workers Builds). The old path is written percent-encoded, which is how browsers send it
+# (Wrangler treats a literal accented rule as a duplicate of the encoded one).
+/assets/2019/Homework_Submissions/2019-slide_submissions/E2M2_2019_Prep_Slide_TanjonaTahina_Andr%C3%A9ambeloson.pdf /assets/2019/Homework_Submissions/2019-slide_submissions/E2M2_2019_Prep_Slide_TanjonaTahina_Andreambeloson.pdf 301
+/assets/2022/Activities/IPM-Final-Symposium/Final-Presentations/E2M2-2022-FinalHW-Slides-Tianandriatsiferana-C%C3%A9saire.pdf /assets/2022/Activities/IPM-Final-Symposium/Final-Presentations/E2M2-2022-FinalHW-Slides-Tianandriatsiferana-Cesaire.pdf 301
+/assets/2022/Activities/PrepSlides/E2M2_2022_Prep_Slide_Tianandriatsiferana_C%C3%A9saire.pdf /assets/2022/Activities/PrepSlides/E2M2_2022_Prep_Slide_Tianandriatsiferana_Cesaire.pdf 301

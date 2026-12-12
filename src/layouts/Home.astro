@@ -1,0 +1,8 @@
+---
+import Base from "./Base.astro";
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description} ogimage={frontmatter.ogimage}>
+  <h1>E<sup>2</sup>M<sup>2</sup>: Ecological &amp; Epidemiological Modeling in Madagascar</h1>
+  <slot />
+</Base>
