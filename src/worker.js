@@ -1,7 +1,8 @@
-// Cloudflare Worker for the Jekyll sites on Workers static assets (replaces the Pages Function in
-// functions/pio/[[path]].js). Canonical copy: www-infra/shared/src/worker.js. Identical across
-// sites except the ANALYTICS_HOSTS line below, which holds that site's production hostname;
-// scripts/check-shared.sh ignores that line and checks it against the site's _config.yml url.
+// Cloudflare Worker for the Brook Lab Astro sites on Workers static assets. It replaced the Pages
+// Function functions/pio/[[path]].js (www, coding4conservation, ekipafanihy) and Netlify's /pio
+// rewrites (e2m2). Canonical copy: www-infra/shared/src/worker.js. Identical across sites except
+// the ANALYTICS_HOSTS line below, which holds that site's production hostname; scripts/check-shared.sh
+// ignores that line and checks it against the url in the site's src/site.mjs.
 //
 // wrangler.jsonc sets run_worker_first: ["/pio/*"], so this Worker only runs for the Plausible
 // proxy. Every other request is served straight from the static assets (_site) without invoking it.
