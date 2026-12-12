@@ -8,5 +8,10 @@ plugins:
 include:
   - _redirects
   - .assetsignore
+# Files that are not part of the site. Jekyll would otherwise copy them into
+# _site and publish them.
 exclude:
+  - CLAUDE.md
+  - README.md
   - netlify.toml
+  - planning_e2m2
