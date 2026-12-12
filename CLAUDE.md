@@ -42,7 +42,7 @@ Cloudflare Workers static assets reject any file over 25 MiB, and one oversized 
 - It is listed in `public/.assetsignore` (Astro copies it into `_site`). Wrangler skips listed files when it uploads `_site`.
 - `public/_redirects` has a `302` from the old path to the file on GitHub (`https://raw.githubusercontent.com/brooklabteam/www-e2m2/main/public/<path>`). On the Worker, that is what serves the URL.
 
-**When adding a file over 25 MiB** (check with `find public -size +25M`), add its path to `public/.assetsignore` and a matching redirect line to `public/_redirects`. GitHub rejects pushes of files over 100 MB, so anything bigger needs a different home. The repo must stay public for the GitHub links to work. GitHub's raw URLs are fine for a class, but they aren't a CDN. `.assetsignore` also lists `.Rapp.history` and `~$*` (Office lock files), which Jekyll never published.
+**When adding a file over 25 MiB** (check with `find public -size +25M`), add its path to `public/.assetsignore` and a matching redirect line to `public/_redirects`. GitHub rejects pushes of files over 100 MB, so anything bigger needs a different home. The repo must stay public for the GitHub links to work. GitHub's raw URLs are fine for a class, but they aren't a CDN. Office lock files (`~$*`) and `.Rapp.history` are in `.gitignore` and must not be committed; `public/.assetsignore` also lists them as a safety net so a stray copy is never deployed (Jekyll never published them either).
 
 ## Cloudflare Worker
 
