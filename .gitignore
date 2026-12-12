@@ -19,3 +19,7 @@ _site/
 node_modules/
 .wrangler/
 .dev.vars*
+
+# lychee (weekly external link check)
+.lycheecache
+lychee-report.md
