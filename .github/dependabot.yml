@@ -1,4 +1,4 @@
-# Astro sites use npm; the Jekyll sites use bundler (www-infra/shared/dependabot.yml).
+# All four Brook Lab sites are Astro sites and use npm. Canonical copy: www-infra/shared/.github/dependabot-npm.yml.
 version: 2
 updates:
   - package-ecosystem: npm

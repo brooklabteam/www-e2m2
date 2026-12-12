@@ -20,7 +20,7 @@ Node is pinned in `.node-version`.
 ## Structure
 
 - `src/pages/*.md`: the pages. The file name is the URL (`preparation.md` is `/preparation`, `archives/2025.md` is `/archives/2025`). Front matter: `layout: ../layouts/Page.astro` (add one `../` per folder level; `Home.astro` for the home page) and `title`.
-- `src/layouts/` (`Base`, `Home`, `Page`) and `src/components/` (`Head`, `Header`, `Footer`): the page chrome. The navigation links, including the "Previous years" dropdown, are hardcoded in `Header.astro`; the active link is chosen from the page title. **Adding a new year:** add `src/pages/archives/<year>.md` and add the year to `years` in `Header.astro` (and point the "Syllabus" item at the newest year).
+- `src/layouts/` (`Base`, `Home`, `Page`) and `src/components/` (`Head`, `Header`, `Footer`): the page chrome. The navigation links, including the "Previous years" dropdown, are hardcoded in `Header.astro`; the active link is chosen from the page title. **Adding a new year:** add `src/pages/archives/<year>.md` and a `public/assets/<year>/` folder, add the year to `years` in `Header.astro`, and point both the "Syllabus" item in `Header.astro` and the redirect in `public/syllabus.html` at the newest year.
 - `src/pages/404.astro`, `sitemap.xml.ts`, `robots.txt.ts`: the 404 page and the generated files, at the same URLs as before. The sitemap lists the pages plus every `.html` and `.pdf` under `public/` (file names are percent-encoded and XML-escaped).
 - `src/site.mjs`: site title, description and URL.
 - `src/integrations/outbound-ref.mjs`: adds `?ref=e2m2.org` to links to other sites in built pages (not to files in `public/`).
@@ -46,7 +46,7 @@ Cloudflare Workers static assets reject any file over 25 MiB, and one oversized 
 
 ## Cloudflare Worker
 
-The site runs as the Cloudflare Worker `www-e2m2` (moved from Netlify in December 2026). Workers Builds builds `main` with `npm run build` (set in the dashboard) and runs `npx wrangler deploy`. Preview builds for other branches and PRs have their own build command in the same Builds settings, and each branch Preview copies it when it is first created, so set `npm run build` there before the first push of a branch. Hosting and DNS details live in `brooklabteam/www-infra`.
+The site runs as the Cloudflare Worker `www-e2m2` (moved from Netlify in December 2026; the Netlify site and account are deleted). Workers Builds builds `main` with `npm run build` (set in the dashboard) and runs `npx wrangler deploy`. Preview builds for other branches and PRs have their own build command in the same Builds settings, and each branch Preview copies it when it is first created, so set `npm run build` there before the first push of a branch. Hosting and DNS details live in `brooklabteam/www-infra`.
 
 - `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `e2m2.org` forwards to Plausible; previews and `workers.dev` get an inert response.
