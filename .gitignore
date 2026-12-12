@@ -7,6 +7,10 @@ E2M2.Rproj
 .DS_Store
 IntroPhylo.pptx
 
+# Editor and R junk that should never be committed: Office lock files and R's app history.
+~$*
+.Rapp.history
+
 # Astro build output
 _site/
 .astro/
