@@ -1,0 +1,39 @@
+# lychee settings for the weekly external link check (.github/workflows/links.yml).
+# Baseline: www-infra/shared/lychee.toml. Everything above "Per-site" is the same on every
+# site; the exclude lists below it are per site (this site's own host, bot-blocking sites,
+# pages whose links aren't ours to fix). See www-infra topics/link-checking.md.
+
+no_progress = true
+
+# Only links to other sites. Internal links are checked on every push by scripts/check-links.mjs.
+scheme = ["https", "http"]
+exclude_all_private = true
+include_mail = false
+
+# Patience for slow or busy sites. 429 (rate limited) means the site is up.
+max_retries = 2
+retry_wait_time = 5
+timeout = 20
+max_concurrency = 8
+accept = ["200..=299", "429"]
+
+# Some sites refuse lychee's default user agent.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+# Re-use results when a run is repeated the same day (the workflow restores .lycheecache).
+cache = true
+max_cache_age = "1d"
+
+# ---- Per-site ----------------------------------------------------------------------------
+
+# URL regexes to skip.
+exclude = [
+  # This site itself (canonical and og: tags): internal, already checked on every push.
+  '^https?://(www\.)?e2m2\.org(/|$)',
+]
+
+# Built pages to skip (regexes on the file path).
+exclude_path = [
+  # Rendered R Markdown and course material: the links are the authors', not ours to fix.
+  '_site/assets/',
+]

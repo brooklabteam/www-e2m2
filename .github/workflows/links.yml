@@ -1,0 +1,113 @@
+name: External links
+
+# Weekly check of links to other sites, with lychee. Internal links are checked on every
+# push by build.yml (scripts/check-links.mjs); this job only checks http(s) links.
+# Results go to one "Broken external links" issue: opened when something is broken,
+# updated on later runs, closed when a run is clean. A broken link never fails the job
+# (other people's sites flake); a lychee error (bad config, crash) does.
+# Settings and excludes are in lychee.toml (per site).
+# Canonical copy: www-infra/shared/.github/workflows/links.yml (identical in all four sites).
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays 14:17 UTC (6:17 AM Pacific standard time)
+  workflow_dispatch:
+  pull_request:
+    # Try a change to the check itself on its PR. PR runs only write the job summary.
+    paths:
+      - .github/workflows/links.yml
+      - lychee.toml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build site
+        run: npm run build
+
+      - name: Restore the lychee cache
+        # Saves re-checking the same URLs when a run is repeated the same day
+        # (lychee.toml: max_cache_age). A new key every run, so it stays fresh.
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lychee-
+
+      - name: Check external links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}/_site
+            './_site/**/*.html'
+          output: lychee-report.md
+          format: markdown
+          jobSummary: true
+          fail: false
+
+      - name: Stop on a lychee error
+        # 0 = all good, 2 = some links broken (reported below); anything else is lychee itself failing.
+        if: steps.lychee.outputs.exit_code != '0' && steps.lychee.outputs.exit_code != '2'
+        run: |
+          echo "::error::lychee exited with ${{ steps.lychee.outputs.exit_code }} (config or runtime error, not broken links)"
+          exit 1
+
+      - name: Open, update or close the report issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Broken external links"
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == \"$title\")][0].number // empty")
+          today=$(TZ=America/Los_Angeles date +%Y-%m-%d)
+
+          if [ "$EXIT_CODE" = "0" ]; then
+            if [ -n "$number" ]; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$number/comments" \
+                -f body="All external links passed on $today ([run]($RUN_URL)). Closing."
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$number" -f state=closed -f state_reason=completed >/dev/null
+              echo "Closed #$number"
+            else
+              echo "All external links passed; no open report issue."
+            fi
+            exit 0
+          fi
+
+          {
+            echo "The weekly external link check found broken links on $today ([run]($RUN_URL))."
+            echo
+            echo "Fix the link in the page source, or, if the site only blocks bots, add an \`exclude\` to \`lychee.toml\`."
+            echo "This issue is updated by each run and closed automatically when a run is clean."
+            echo
+            head -c 60000 lychee-report.md
+          } > issue-body.md
+
+          if [ -n "$number" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$number" -F body=@issue-body.md >/dev/null
+            echo "Updated #$number"
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@issue-body.md --jq '"Opened #\(.number)"'
+          fi
