@@ -22,6 +22,17 @@ jobs:
         run: |
           bundle config set --local without ''
           bundle install
+      - name: Check file names are plain ASCII
+        # Jekyll fails with Encoding::UndefinedConversionError on an accented file name when the build has
+        # no UTF-8 locale, as on Workers Builds. Rename the file and add a redirect from the old path.
+        run: |
+          bad=$(git ls-files -z | tr '\0' '\n' | LC_ALL=C grep -P '[^\x00-\x7F]' || true)
+          if [ -n "$bad" ]; then
+            echo "ERROR: non-ASCII file names (rename them and redirect the old path):"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: all tracked file names are ASCII"
       - name: Check every _redirects rule has a status code
         # Cloudflare defaults to 302 (temporary) when none is written; Netlify defaulted to 301.
         run: |
