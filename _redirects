@@ -2,11 +2,7 @@
 # Every rule needs an explicit status code: Cloudflare defaults to 302 when none is written, Netlify to 301.
 # Use plain codes (301, not 301!): Cloudflare ignores Netlify's force suffix and an inline # comment
 # after a rule; it also applies redirects before static files, so no force is needed.
-# Plausible Analytics proxy, for Netlify only (https://plausible.io/docs/proxy/guides/vercel). On Workers
-# these two external 200 rewrites are not supported and are ignored: src/worker.js (run_worker_first:
-# /pio/*) serves /pio there. Delete these two lines after the cutover.
-/pio/js/pa-rTzaw5wJN_ifMPAUO8-Le.js https://plausible.io/js/pa-rTzaw5wJN_ifMPAUO8-Le.js 200
-/pio/api/event https://plausible.io/api/event 200
+# The Plausible proxy is src/worker.js (run_worker_first: /pio/*), not a rule here.
 
 # no actual `/archives` path: send people to the home page for now
 /archives / 301
