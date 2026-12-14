@@ -1,0 +1,31 @@
+name: Access guard
+
+# Daily check, with no credentials, that the production site is public and that the Worker's
+# workers.dev URL is behind Cloudflare Access (www-infra decisions.md, 2026-12-13). Access is set in
+# the Cloudflare dashboard, so no commit shows it changing; a schedule is the only way to notice.
+# It only alerts (a red run); it changes nothing. Canonical copy: www-infra/shared/.github/workflows/guard.yml.
+
+on:
+  pull_request:
+    paths:
+      - scripts/access_guard.py
+      - .github/workflows/guard.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/access_guard.py
+      - .github/workflows/guard.yml
+  schedule:
+    - cron: "41 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: The production site is public and the workers.dev side door is behind Access
+        run: python3 scripts/access_guard.py live
