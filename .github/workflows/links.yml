@@ -46,7 +46,7 @@ jobs:
       - name: Restore the lychee cache
         # Saves re-checking the same URLs when a run is repeated the same day
         # (lychee.toml: max_cache_age). A new key every run, so it stays fresh.
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .lycheecache
           key: lychee-${{ github.run_id }}-${{ github.run_attempt }}
