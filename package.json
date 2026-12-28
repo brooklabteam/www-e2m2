@@ -3,10 +3,10 @@
   "private": true,
   "description": "Astro site for e2m2.org, served by a Cloudflare Worker (static assets from _site).",
   "devDependencies": {
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "astro": "7.5.2"
+    "astro": "7.5.3"
   },
   "scripts": {
     "build": "astro build",
