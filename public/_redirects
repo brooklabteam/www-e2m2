@@ -53,3 +53,47 @@
 /assets/2019/Homework_Submissions/2019-slide_submissions/E2M2_2019_Prep_Slide_TanjonaTahina_Andr%C3%A9ambeloson.pdf /assets/2019/Homework_Submissions/2019-slide_submissions/E2M2_2019_Prep_Slide_TanjonaTahina_Andreambeloson.pdf 301
 /assets/2022/Activities/IPM-Final-Symposium/Final-Presentations/E2M2-2022-FinalHW-Slides-Tianandriatsiferana-C%C3%A9saire.pdf /assets/2022/Activities/IPM-Final-Symposium/Final-Presentations/E2M2-2022-FinalHW-Slides-Tianandriatsiferana-Cesaire.pdf 301
 /assets/2022/Activities/PrepSlides/E2M2_2022_Prep_Slide_Tianandriatsiferana_C%C3%A9saire.pdf /assets/2022/Activities/PrepSlides/E2M2_2022_Prep_Slide_Tianandriatsiferana_Cesaire.pdf 301
+
+# Old links still asked for (Cloudflare 404 counts, 2026-12-25 to 2027-01-01).
+# Exact rules come first: Cloudflare tries them before the rules with a * at the end of this file.
+
+# Old year pages
+/E2M2_2018.html /archives/2018 301
+/E2M2_2019.html /archives/2019 301
+/E2M2_2019 /archives/2019 301
+/E2M2_2020.html /archives/2020 301
+/E2M2_2020 /archives/2020 301
+
+# Group photos and logos that moved to /assets/img/
+/E2M2-2018/E2M2-2018.jpg /assets/img/E2M2-2018.jpg 301
+/E2M2-2019/E2M2-2019.JPG /assets/img/E2M2-2019.JPG 301
+/E2M2-2020/E2M2-2020.jpg /assets/img/E2M2-2020.jpg 301
+/assets/img/E2M2-2018.JPG /assets/img/E2M2-2018.jpg 301
+/images/ici3d-logo.png /assets/img/acknowledgements/ici3d-logo.png 301
+
+# Lowercase addresses (URLs are case-sensitive on Cloudflare)
+/assets/2018/e2m2_r_tricks /assets/2018/E2M2_R_tricks 301
+/assets/2018/e2m2_installpackages /assets/2018/E2M2_InstallPackages 301
+/assets/2020/lectures/glmms_for_dynamical_systems.pdf /assets/2020/Lectures/GLMMs_for_Dynamical_Systems.pdf 301
+/assets/2022/lectures/datacleaningvisualization2023.pdf /assets/2022/Lectures/DataCleaningVisualization2023.pdf 301
+/assets/2022/lectures/glmms_for_dynamical_systems.pdf /assets/2022/Lectures/GLMMs_for_dynamical_systems.pdf 301
+/assets/2022/lectures/model-fitting-lecture-2022.pdf /assets/2022/Lectures/model-fitting-lecture-2022.pdf 301
+/assets/2022/lectures/studydesign.pdf /assets/2022/Lectures/StudyDesign.pdf 301
+
+# The same file, now at another address
+/assets/2018/E2M2_Epidemic_Cards/Directions-Epidemic_Card-Game.pdf /assets/2019/5_Epidemic_Cards_New/Directions-Epidemic_Card-Game.pdf 301
+/assets/2024/Lectures/phylogenetics_lecture_french.pdf/phylogenetics_lecture_french.pdf /assets/2024/Lectures/phylogenetics_lecture_french.pdf 301
+/archives/2019/(E2M2-2018/E2M2_Readings.zip) /assets/2018/E2M2_Readings.zip 301
+
+# These PDFs are now only inside a zip: send people to that year's page, which links the zip
+/assets/2018/E2M2_Model_Fitting_Basic_Concept%202/E2M2_Model_Fitting_the_%20Basic_Concept.pdf /archives/2018 301
+/assets/2019/3_EpiStudyDesign/EpiStudyDesign_E2M2_2019.pdf /archives/2019 301
+
+# The old year folders moved under /assets/ with the same file names
+/E2M2-2018/* /assets/2018/:splat 301
+/E2M2-2019/* /assets/2019/:splat 301
+/E2M2-2020/* /assets/2020/:splat 301
+
+# Tutorial folders asked for in lowercase (the files inside already have the right case)
+/assets/2022/tutorials/* /assets/2022/Tutorials/:splat 301
+/assets/2025/tutorials/* /assets/2025/Tutorials/:splat 301
